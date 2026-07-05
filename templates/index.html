@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bird Intrusion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Bird Intrusion Detection System</h1>
+        <p>AI Powered Real-Time Monitoring</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="video-card">
+            <h2>Live Camera Feed</h2>
+            <img src="{{ url_for('video') }}" class="video-feed">
+        </div>
+
+        <div class="info-panel">
+
+            <div class="card">
+                <h3>Total Bird Detections</h3>
+                <p id="birdCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Last Detection</h3>
+                <p id="lastDetection">No Bird Detected</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+async function updateStats() {
+    const response = await fetch('/stats');
+    const data = await response.json();
+
+    document.getElementById('birdCount').innerText = data.bird_count;
+    document.getElementById('lastDetection').innerText = data.last_detection;
+}
+
+setInterval(updateStats, 1000);
+</script>
+
+</body>
+</html>
